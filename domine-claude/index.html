@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Domine o Claude — 3 vídeos do zero ao avançado</title>
+<meta name="theme-color" content="#0c0a09">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&display=swap');
+  :root{ --bg:#0c0a09; --bg-raised:#161311; --line:#2a2523; --text:#f2ede8; --text-dim:#a89f97; --accent:#ff5a2e; --accent-dim:#7a2c14; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{ background:var(--bg); color:var(--text); font-family:'Manrope',sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased; }
+  h1,h2,h3{ font-family:'Bricolage Grotesque',sans-serif; letter-spacing:-0.02em; }
+  .wrap{ max-width:640px; margin:0 auto; padding:0 24px 100px; }
+  .hero{ padding:64px 0 40px; border-bottom:1px solid var(--line); }
+  .hero .tag{ display:inline-block; color:var(--accent); font-weight:700; font-size:0.85rem; margin-bottom:18px; }
+  .hero h1{ font-size:2.4rem; font-weight:800; line-height:1.1; margin-bottom:20px; }
+  .hero h1 span{ color:var(--accent); }
+  .hero p{ font-size:1.05rem; color:var(--text-dim); max-width:52ch; }
+  .hero .stat-row{ display:flex; gap:28px; margin-top:32px; flex-wrap:wrap; }
+  .stat{ min-width:110px; }
+  .stat .num{ font-family:'Bricolage Grotesque',sans-serif; font-size:1.9rem; font-weight:800; color:var(--accent); line-height:1; }
+  .stat .label{ font-size:0.8rem; color:var(--text-dim); margin-top:6px; }
+  section{ padding:44px 0; border-bottom:1px solid var(--line); }
+  section:last-of-type{ border-bottom:none; }
+  section h2{ font-size:1.35rem; font-weight:700; margin-bottom:18px; }
+  ul.plain{ list-style:none; }
+  ul.plain li{ position:relative; padding-left:22px; margin-bottom:10px; color:var(--text-dim); }
+  ul.plain li::before{ content:""; position:absolute; left:0; top:0.55em; width:7px; height:7px; background:var(--accent); border-radius:50%; }
+  ul.plain li b{ color:var(--text); font-weight:600; }
+  .flow .card, .card{ background:var(--bg-raised); border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:10px; padding:14px 16px; }
+  .card .lbl{ font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--accent); margin-bottom:4px; display:block; }
+  .note{ background:var(--bg-raised); border:1px solid var(--line); border-radius:10px; padding:16px 18px; color:var(--text-dim); font-size:0.92rem; margin-top:16px; }
+  .note b{ color:var(--text); }
+  .warn{ background:rgba(255,90,46,0.08); border:1px solid var(--accent-dim); border-radius:10px; padding:16px 18px; color:var(--text-dim); font-size:0.88rem; margin-top:16px; }
+  .warn b{ color:var(--text); }
+  pre{ font-family:'JetBrains Mono','Courier New',monospace; font-size:0.85rem; background:var(--bg-raised); border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:6px; padding:14px 16px; overflow-x:auto; color:#ffd4c2; margin-bottom:8px; }
+  .promo{ margin-top:28px; border:1px solid var(--accent-dim); border-radius:14px; padding:28px 26px; }
+  .promo p{ color:var(--text-dim); font-size:0.95rem; margin-bottom:14px; }
+  .promo .tracks{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px; }
+  .promo .tracks span{ font-size:0.8rem; color:var(--text); background:var(--bg-raised); border:1px solid var(--line); padding:6px 12px; border-radius:999px; }
+  .promo a.btn{ display:inline-block; background:var(--accent); color:#0c0a09; font-weight:700; text-decoration:none; padding:12px 22px; border-radius:8px; font-size:0.95rem; }
+  footer{ text-align:center; color:var(--text-dim); font-size:0.8rem; padding-top:40px; }
+  @media (max-width:480px){ .hero h1{ font-size:2rem; } .wrap{ padding:0 18px 80px; } }
+  table{width:100%;border-collapse:collapse;font-size:0.88rem;margin-top:8px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);color:var(--text-dim)}
+  th{color:var(--text);font-weight:700;font-size:0.78rem;text-transform:uppercase;letter-spacing:0.04em}
+  .cw{position:relative}
+  .cw .copy{position:absolute;top:8px;right:8px;background:var(--bg);color:var(--text-dim);border:1px solid var(--line);border-radius:6px;font:600 0.72rem 'Manrope',sans-serif;padding:4px 10px;cursor:pointer}
+  .cw .copy:hover{color:var(--text);border-color:var(--accent)}
+  .cw pre{padding-right:70px;white-space:pre-wrap;word-break:break-word}
+  code{font-family:'JetBrains Mono','Courier New',monospace;font-size:0.85em;color:#ffd4c2}
+  pre.wrap{ white-space:pre-wrap; word-break:break-word; }
+  .repo a.lnk{ display:inline-block; margin-top:8px; font-size:0.85rem; color:var(--text); border-bottom:1px solid var(--accent); text-decoration:none; word-break:break-all; }
+  .promo.quadro{ position:relative; overflow:hidden; margin-top:36px; padding:38px 28px 34px; border:2px solid var(--accent); border-radius:18px; background:radial-gradient(120% 90% at 100% 0%, rgba(255,90,46,0.30), rgba(255,90,46,0.04) 55%, transparent 80%), var(--bg-raised); box-shadow:0 0 0 6px rgba(255,90,46,0.07), 0 18px 60px rgba(255,90,46,0.12); }
+  .promo.quadro .badge{ display:inline-flex; align-items:center; gap:8px; background:var(--accent); color:#0c0a09; font-weight:800; font-size:0.72rem; letter-spacing:0.06em; padding:6px 12px; border-radius:999px; margin-bottom:18px; }
+  .promo.quadro .badge i{ width:8px; height:8px; border-radius:50%; background:#0c0a09; display:inline-block; animation:pulse 1.4s infinite; }
+  @keyframes pulse{ 0%,100%{ opacity:1; transform:scale(1);} 50%{ opacity:.35; transform:scale(.7);} }
+  .promo.quadro h3{ font-size:1.8rem; line-height:1.1; letter-spacing:-0.02em; margin-bottom:12px; }
+  .promo.quadro h3 span{ color:var(--accent); }
+  .promo.quadro a.btn{ display:block; text-align:center; font-size:1.1rem; font-weight:800; padding:17px 22px; border-radius:12px; box-shadow:0 8px 28px rgba(255,90,46,0.35); }
+  .promo.quadro .small{ margin:12px 0 0; text-align:center; font-size:0.8rem; color:var(--text-dim); }
+  /* camada "pro" por cima do modelo: mesma paleta e fontes, acabamento de produto */
+  html{ scroll-behavior:smooth; }
+  body{ background:
+      radial-gradient(900px 520px at 85% -120px, rgba(255,90,46,0.16), transparent 70%),
+      radial-gradient(700px 400px at -10% 30%, rgba(255,90,46,0.05), transparent 70%),
+      var(--bg); background-attachment:fixed; }
+  ::selection{ background:var(--accent); color:#0c0a09; }
+  .wrap{ max-width:720px; }
+
+  /* barra do topo */
+  .topo{ position:sticky; top:0; z-index:20; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    background:rgba(12,10,9,0.72); border-bottom:1px solid var(--line); }
+  .topo .in{ max-width:720px; margin:0 auto; padding:12px 24px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .marca{ display:flex; align-items:center; gap:10px; font:700 0.92rem 'Bricolage Grotesque',sans-serif; color:var(--text); text-decoration:none; }
+  .marca i{ width:26px; height:26px; border-radius:8px; background:linear-gradient(135deg,#ff7a4d,var(--accent)); display:grid; place-items:center;
+    font:800 0.8rem 'Bricolage Grotesque',sans-serif; font-style:normal; color:#0c0a09; box-shadow:0 4px 14px rgba(255,90,46,0.4); }
+  .topo .ir{ font-size:0.78rem; font-weight:700; color:var(--accent); text-decoration:none; border:1px solid var(--accent-dim); padding:6px 12px; border-radius:999px; white-space:nowrap; }
+  .topo .ir:hover{ background:var(--accent); color:#0c0a09; }
+  .prog{ position:absolute; left:0; bottom:-1px; height:2px; width:0; background:linear-gradient(90deg,#ff7a4d,var(--accent)); box-shadow:0 0 10px var(--accent); }
+
+  /* hero */
+  .hero{ padding:72px 0 48px; position:relative; }
+  .hero .tag{ background:rgba(255,90,46,0.1); border:1px solid var(--accent-dim); padding:6px 12px; border-radius:999px; font-size:0.74rem; letter-spacing:0.06em; }
+  .hero h1{ font-size:clamp(2.1rem,6vw,3.3rem); line-height:1.04; text-wrap:balance; }
+  .hero h1 span{ background:linear-gradient(100deg,#ff8a5c,var(--accent) 60%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .hero p{ font-size:1.1rem; }
+  .hero .stat-row{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+  .stat{ min-width:0; background:linear-gradient(180deg,rgba(255,255,255,0.035),rgba(255,255,255,0.01)); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; }
+  .stat .num{ font-size:clamp(1.4rem,4.4vw,2rem); white-space:nowrap; }
+  .meta{ display:flex; gap:16px; flex-wrap:wrap; margin-top:22px; font-size:0.8rem; color:var(--text-dim); }
+  .meta span::before{ content:"●"; color:var(--accent); margin-right:6px; font-size:0.6rem; vertical-align:2px; }
+
+  /* resumo */
+  .resumo{ margin-top:30px; background:var(--bg-raised); border:1px solid var(--line); border-radius:14px; padding:18px 20px; }
+  .resumo b.t{ display:block; font:700 0.78rem 'Manrope',sans-serif; color:var(--accent); letter-spacing:0.05em; margin-bottom:8px; }
+  .resumo ol{ padding-left:20px; color:var(--text-dim); font-size:0.95rem; }
+  .resumo ol li{ margin:4px 0; } .resumo ol li b{ color:var(--text); }
+
+  /* seções */
+  section{ padding:52px 0; }
+  section h2{ font-size:1.55rem; display:flex; align-items:center; gap:12px; }
+  section h2 .n{ flex:none; width:32px; height:32px; border-radius:10px; display:grid; place-items:center; font:800 0.85rem 'Bricolage Grotesque',sans-serif;
+    background:rgba(255,90,46,0.12); color:var(--accent); border:1px solid var(--accent-dim); }
+  section > p{ margin-bottom:14px; }
+
+  .card{ border-radius:14px; padding:18px 20px; background:linear-gradient(180deg,rgba(255,255,255,0.03),transparent), var(--bg-raised); transition:transform .2s, border-color .2s; }
+  .card:hover{ transform:translateY(-2px); }
+  .repo a.lnk{ font-size:1rem; font-weight:600; }
+
+  /* código com cara de terminal */
+  .cw{ margin:12px 0; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#0f0d0c; }
+  .cw::before{ content:"terminal"; display:block; padding:9px 14px 9px 64px; font:600 0.7rem 'Manrope',sans-serif; letter-spacing:0.05em; color:var(--text-dim);
+    border-bottom:1px solid var(--line); background:
+      radial-gradient(circle at 18px 50%, #ff5f57 5px, transparent 5.5px),
+      radial-gradient(circle at 34px 50%, #febc2e 5px, transparent 5.5px),
+      radial-gradient(circle at 50px 50%, #28c840 5px, transparent 5.5px), #171412; }
+  .cw pre{ border:0; border-radius:0; margin:0; background:transparent; padding:16px 18px; line-height:1.7; }
+  .cw .copy{ top:5px; padding:5px 12px; }
+  .cw .copy.ok{ background:var(--accent); color:#0c0a09; border-color:var(--accent); }
+
+  /* tabela */
+  table{ border:1px solid var(--line); border-radius:14px; border-collapse:separate; border-spacing:0; overflow:hidden; background:var(--bg-raised); }
+  th{ background:#1d1916; }
+  tr:last-child td{ border-bottom:0; }
+  tbody tr:hover td{ background:rgba(255,90,46,0.04); }
+  td a{ color:var(--text); text-decoration:none; border-bottom:1px solid var(--accent); }
+
+  /* listas com check */
+  ul.plain li{ padding-left:30px; margin-bottom:12px; }
+  ul.plain li::before{ width:18px; height:18px; top:0.2em; border-radius:6px; background:rgba(255,90,46,0.14);
+    border:1px solid var(--accent-dim); }
+  ul.plain li::after{ content:""; position:absolute; left:6px; top:calc(0.2em + 4px); width:5px; height:8px; border:solid var(--accent); border-width:0 2px 2px 0; transform:rotate(45deg); }
+
+  .note{ border-radius:12px; border-left:3px solid #6b6058; }
+  .warn{ border-radius:12px; border-left:3px solid var(--accent); font-size:0.92rem; }
+
+  .chips{ display:flex; flex-wrap:wrap; gap:8px; }
+  .chips span{ font-size:0.85rem; padding:8px 14px; border-radius:999px; border:1px solid var(--line); background:var(--bg-raised); }
+
+  /* cartões de vídeo (guia com indicações) */
+  .vids{ display:grid; gap:14px; }
+  .vid{ display:grid; grid-template-columns:150px minmax(0,1fr); gap:16px; align-items:center; text-decoration:none; color:var(--text);
+    background:var(--bg-raised); border:1px solid var(--line); border-radius:14px; padding:12px; transition:border-color .2s, transform .2s; }
+  .vid:hover{ border-color:var(--accent); transform:translateY(-2px); }
+  .vid .cap{ position:relative; aspect-ratio:16/9; border-radius:10px; overflow:hidden; display:grid; place-items:center;
+    background:radial-gradient(circle at 30% 20%, rgba(255,90,46,0.55), transparent 60%), linear-gradient(135deg,#2a1a12,#0f0d0c); }
+  .vid .cap::after{ content:""; width:0; height:0; border-left:16px solid #fff; border-top:10px solid transparent; border-bottom:10px solid transparent; margin-left:4px; filter:drop-shadow(0 2px 6px rgba(0,0,0,.5)); }
+  .vid .cap em{ position:absolute; right:6px; bottom:6px; font:700 0.7rem 'Manrope',sans-serif; font-style:normal; background:rgba(0,0,0,.75); padding:2px 6px; border-radius:4px; }
+  .vid .cap b{ position:absolute; left:8px; top:6px; font:800 1.4rem 'Bricolage Grotesque',sans-serif; color:rgba(255,255,255,.9); }
+  .vid h3{ font-size:1.05rem; line-height:1.25; margin-bottom:4px; }
+  .vid p{ font-size:0.86rem; color:var(--text-dim); }
+  .vid small{ display:inline-block; margin-top:6px; font-size:0.72rem; font-weight:700; color:var(--accent); }
+  @media (max-width:520px){ .vid{ grid-template-columns:1fr; } .hero .stat-row{ grid-template-columns:1fr 1fr 1fr; gap:8px; } .stat{ padding:12px 10px; } .stat .label{ font-size:0.72rem; } }
+
+  /* rodapé */
+  footer{ margin-top:48px; padding:28px 0 0; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-size:0.8rem; }
+  footer a{ color:var(--text-dim); text-decoration:none; } footer a:hover{ color:var(--accent); }
+
+  /* entrada suave */
+  .rev{ opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease; }
+  .rev.on{ opacity:1; transform:none; }
+  @media (prefers-reduced-motion:reduce){ .rev{ opacity:1; transform:none; transition:none; } html{ scroll-behavior:auto; } }
+  body{ overflow-x:clip; }
+  .marca{ white-space:nowrap; }
+  @media (max-width:400px){ .topo .ir{ font-size:0.72rem; padding:5px 10px; } .topo .in{ padding:10px 16px; } .marca i{ width:24px; height:24px; } }
+  @media (max-width:330px){ .topo .ir{ display:none; } }
+</style>
+</head>
+
+<body>
+<header class="topo"><div class="in"><a class="marca" href="https://iacomjota.com" rel="noopener"><i>J</i>IA com Jota</a><a class="ir" href="#aprenda">Aprenda a editar com IA</a></div><div class="prog"></div></header>
+<div class="wrap">
+  <section class="hero">
+    <span class="tag">GUIA — DOMINE O CLAUDE</span>
+    <h1>3 vídeos para ir do <span>zero ao avançado</span> no Claude.</h1>
+    <p>Em menos de 2 horas, você sai de "nunca abri o Claude" para usar o Claude no dia a dia, deixar o Cowork trabalhando por você e criar coisas com o Claude Code, mesmo sem saber programar.</p>
+    <div class="stat-row">
+      <div class="stat"><div class="num">3</div><div class="label">vídeos, nessa ordem</div></div>
+      <div class="stat"><div class="num">~1h50</div><div class="label">no total</div></div>
+      <div class="stat"><div class="num">R$ 0</div><div class="label">para assistir</div></div>
+    </div>
+    <div class="meta"><span>Do básico ao avançado</span><span>Vídeos em inglês: ative a legenda automática em português</span></div>
+    <div class="resumo"><b class="t">A ORDEM CERTA</b><ol><li><b>Claude do zero:</b> o chat, os projetos e os recursos do dia a dia.</li><li><b>Claude Cowork:</b> o Claude fazendo tarefas no seu computador.</li><li><b>Claude Code:</b> criar sites, apps e automações conversando.</li></ol></div>
+  </section>
+
+  <section>
+    <h2>Os vídeos</h2>
+    <div class="vids">
+      <a class="vid" href="https://www.youtube.com/watch?v=rRrBbyv3ChM" target="_blank" rel="noopener">
+        <div class="cap"><b>1</b><em>49 min</em></div>
+        <div><h3>Tutorial completo do Claude para iniciantes</h3><p>A base: como conversar com o Claude, organizar em projetos e usar os recursos principais.</p><small>Assistir no YouTube →</small></div>
+      </a>
+      <a class="vid" href="https://www.youtube.com/watch?v=Bwqy0lsEaEg" target="_blank" rel="noopener">
+        <div class="cap"><b>2</b><em>18 min</em></div>
+        <div><h3>Claude Cowork: do iniciante ao especialista</h3><p>Do Alex Finn. O Claude trabalhando nos seus arquivos e tarefas, não só respondendo no chat.</p><small>Assistir no YouTube →</small></div>
+      </a>
+      <a class="vid" href="https://www.youtube.com/watch?v=bqJzIWAEn40" target="_blank" rel="noopener">
+        <div class="cap"><b>3</b><em>41 min</em></div>
+        <div><h3>Claude Code para iniciantes sem conhecimento técnico</h3><p>Da Futurepedia. Criar coisas de verdade com o Claude Code, sem precisar saber programar.</p><small>Assistir no YouTube →</small></div>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Como assistir para aprender de verdade</h2>
+    <ul class="plain">
+      <li><b>Assista com o Claude aberto do lado</b> e repita cada passo na hora. Só assistir não fixa.</li>
+      <li><b>Um vídeo por dia.</b> No dia seguinte, use o que aprendeu numa tarefa sua antes de ir para o próximo.</li>
+      <li><b>Legenda em português:</b> no YouTube, clique em ⚙ → Legendas → Traduzir automaticamente → Português.</li>
+      <li><b>Velocidade 1.25x</b> ajuda nas partes que você já sabe.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>O que esperar de verdade</h2>
+    <div class="warn"><b>Os vídeos não são meus.</b> São de outros criadores, em inglês, e eu indico porque são os melhores que encontrei para cada etapa.</div>
+    <ul class="plain">
+      <li><b>Algumas partes pedem plano pago.</b> O Cowork e o Claude Code têm limites diferentes em cada plano do Claude.</li>
+      <li><b>As telas mudam rápido.</b> Se um botão estiver em outro lugar, a ideia continua a mesma.</li>
+    </ul>
+  </section>
+
+  <div class="promo quadro" id="aprenda">
+    <span class="badge"><i></i>ESTE VÍDEO FOI EDITADO 100% POR IA</span>
+    <h3>Quer aprender a <span>editar vídeos com IA</span>?</h3>
+    <p>O vídeo que te trouxe até aqui foi editado inteiramente por inteligência artificial. No XRSL.app você tem packs prontos para o Claude Code editar os seus vídeos: você grava, e a IA corta os erros, coloca legenda e entrega o vídeo vertical pronto para postar.</p>
+    <div class="tracks"><span>Você só grava</span><span>Cortes e legendas</span><span>Formato vertical</span><span>Aprende o seu estilo</span></div>
+    <a class="btn" href="https://iacomjota.com" rel="noopener">Quero aprender a editar com IA →</a>
+    <p class="small">iacomjota.com</p>
+  </div>
+
+  <footer><span>Guia · @iacomjota</span><a href="https://iacomjota.com" rel="noopener">iacomjota.com →</a></footer>
+</div>
+<script>
+{
+  document.querySelectorAll('.cw').forEach(function(w){
+    var b=w.querySelector('.copy'),p=w.querySelector('pre');
+    b.addEventListener('click',function(){
+      var t=p.innerText;
+      function ok(){b.textContent='Copiado ✓';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+      function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}
+    });
+  });
+  var n=0;
+  document.querySelectorAll('section:not(.hero) > h2').forEach(function(h){ n++; var s=document.createElement('span'); s.className='n'; s.textContent=n; h.prepend(s); });
+  var pr=document.querySelector('.prog');
+  function rolar(){ var d=document.documentElement; var m=d.scrollHeight-d.clientHeight; pr.style.width=(m>0?d.scrollTop/m*100:0)+'%'; }
+  addEventListener('scroll',rolar,{passive:true}); rolar();
+  var els=document.querySelectorAll('section:not(.hero), .promo');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } }); },{rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(e){ e.classList.add('rev'); io.observe(e); });
+    setTimeout(function(){ els.forEach(function(e){ e.classList.add('on'); }); }, 1800);
+  }
+}
+</script>
+</body>
+</html>
