@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Open Generative AI — estúdio de IA open source</title>
 <meta name="theme-color" content="#0c0a09">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Plus+Jakarta+Sans:wght@800&display=swap">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&display=swap');
   :root{ --bg:#0c0a09; --bg-raised:#161311; --line:#2a2523; --text:#f2ede8; --text-dim:#a89f97; --accent:#ff5a2e; --accent-dim:#7a2c14; }
@@ -166,11 +167,17 @@
   .marca{ white-space:nowrap; }
   @media (max-width:400px){ .topo .ir{ font-size:0.72rem; padding:5px 10px; } .topo .in{ padding:10px 16px; } .marca i{ width:24px; height:24px; } }
   @media (max-width:330px){ .topo .ir{ display:none; } }
+
+  /* marca: foto + escrita do iacomjota.com */
+  .marca{ gap:10px; }
+  .marca img{ width:32px; height:32px; border-radius:50%; object-fit:cover; box-shadow:0 0 0 2px var(--bg), 0 0 0 3.5px #ffb347, 0 0 14px rgba(255,170,60,.45); }
+  .marca .logo{ display:flex; align-items:baseline; font:800 1.2rem 'Plus Jakarta Sans','Manrope',sans-serif; letter-spacing:-.03em; color:var(--text); }
+  .marca .logo em{ font-family:'Instrument Serif',Georgia,serif; font-style:italic; font-weight:400; font-size:1.3em; color:#ffc400; margin-left:2px; line-height:0; }
 </style>
 </head>
 
 <body>
-<header class="topo"><div class="in"><a class="marca" href="https://iacomjota.com" rel="noopener"><i>J</i>IA com Jota</a><a class="ir" href="#aprenda">Aprenda a editar com IA</a></div><div class="prog"></div></header>
+<header class="topo"><div class="in"><a class="marca" href="https://iacomjota.com" rel="noopener"><img src="data:image/jpeg;base64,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" alt="" width="32" height="32"><span class="logo">iacom<em>jota</em></span></a><a class="ir" href="#aprenda">Aprenda a editar com IA</a></div><div class="prog"></div></header>
 <div class="wrap">
   <section class="hero">
     <span class="tag">GUIA — OPEN GENERATIVE AI</span>
